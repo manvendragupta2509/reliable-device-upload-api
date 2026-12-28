@@ -145,3 +145,14 @@ def get_bookmarks(
             for bookmark in bookmarks
         ]
     }
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+frontend_path = Path(__file__).resolve().parent / "frontend"
+
+app.mount(
+    "/dashboard",
+    StaticFiles(directory=str(frontend_path), html=True),
+    name="dashboard"
+)

@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeviceSync | Event Console</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#console" class="logo">↻ DeviceSync</a>
+
+        <nav>
+            <a href="#console">Console</a>
+            <a href="#devices">Devices</a>
+            <a href="#bookmarks">Bookmarks</a>
+            <a href="/docs" target="_blank" rel="noopener">API Docs</a>
+        </nav>
+
+        <div class="nav-actions">
+            <span id="api-status">Checking API...</span>
+            <button id="theme-toggle" type="button">◐ Dark</button>
+        </div>
+    </header>
+
+    <main class="workspace" id="console">
+
+        <section class="page-heading">
+            <div>
+                <h1>Event Console</h1>
+                <p>Trace device events, requests and storage behaviour.</p>
+            </div>
+
+            <span class="connection-status" id="health-status">
+                Connecting...
+            </span>
+        </section>
+
+        <div class="console-grid">
+
+            <div class="left-column">
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Request Flow</h2>
+                        <span id="trace-event">No event selected</span>
+                    </div>
+
+                    <div class="flow-lanes">
+                        <div>Device</div>
+                        <div>API</div>
+                        <div>Database</div>
+                    </div>
+
+                    <div class="request-flow" id="request-flow" aria-live="polite">
+                        <p>Send an event to visualise its request flow.</p>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Event Log</h2>
+                        <span>Current session</span>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Device</th>
+                                <th>Result</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activity-table">
+                            <tr>
+                                <td colspan="4">No requests yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="metrics">
+                        <span><strong id="upload-count">0</strong> new uploads</span>
+                        <span><strong id="request-count">0</strong> requests</span>
+                        <span><strong id="duplicate-count">0</strong> duplicates prevented</span>
+                    </div>
+                </section>
+
+            </div>
+
+            <section class="panel simulator">
+                <div class="panel-header">
+                    <h2>Device Simulator</h2>
+                </div>
+
+                <form id="upload-form">
+
+                    <label for="auth-device-id">Device ID</label>
+                    <input id="auth-device-id" placeholder="watch_001" required maxlength="100">
+
+                    <label for="api-key">API Key</label>
+                    <input type="password" id="api-key" autocomplete="off" placeholder="Device API key" required>
+
+                    <button id="authenticate-btn" type="button">
+                        Authenticate Device
+                    </button>
+
+                    <p id="auth-result" role="status"></p>
+
+                    <label for="event-id">Event ID</label>
+                    <input id="event-id" value="event_101" required maxlength="100">
+
+                    <label for="content">Bookmark</label>
+                    <textarea id="content" required>Meeting notes</textarea>
+
+                    <div class="button-group">
+                        <button type="submit" class="primary-btn">
+                            Send Event →
+                        </button>
+
+                        <button type="button" id="retry-btn" disabled>
+                            ↻ Retry Same Event
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="response-section">
+                    <h3>API Response</h3>
+                    <span id="response-status"></span>
+
+                    <pre id="json-response" aria-live="polite">Waiting for request...</pre>
+                </div>
+            </section>
+
+        </div>
+
+        <section class="panel" id="devices">
+
+            <div class="panel-header">
+                <h2>Device Registration</h2>
+            </div>
+
+            <form id="register-form">
+
+                <label for="device-id">Device ID</label>
+                <input id="device-id" placeholder="watch_001" required maxlength="100">
+
+                <label for="owner-id">Owner ID</label>
+                <input id="owner-id" placeholder="user_001" required maxlength="100">
+
+                <button type="submit" class="primary-btn">
+                    Register Device
+                </button>
+
+            </form>
+
+            <p id="register-result" role="status"></p>
+
+        </section>
+
+        <section class="panel" id="bookmarks">
+            <div class="panel-header">
+                <h2>Stored Bookmarks</h2>
+                <button id="refresh-bookmarks" type="button">Refresh</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event ID</th>
+                        <th>Content</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookmark-table">
+                    <tr>
+                        <td colspan="3">No bookmarks loaded.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            DEVICESYNC / FASTAPI / POSTGRESQL
+        </footer>
+
+    </main>
+
+</body>
+</html>

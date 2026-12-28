@@ -127,3 +127,29 @@ Testing covers device registration, authentication, bookmark uploads, duplicate 
 
 B.Tech Computer Science and Engineering  
 Symbiosis Institute of Technology, Hyderabad
+## DeviceSync Dashboard
+
+An interactive full-stack device management application
+built with FastAPI, PostgreSQL, HTML, CSS and JavaScript.
+
+### Features
+
+- Interactive device simulator
+- API key authentication
+- Request flow visualisation
+- Duplicate upload prevention
+- JSON response preview
+- Event activity logs
+- Bookmark retrieval
+- Light and dark modes
+- Responsive design
+
+### Local Dashboard
+
+http://127.0.0.1:8000/dashboard/
+
+### Automated Testing
+
+- 9 backend API tests
+- 3 dashboard smoke tests
+- All 12 tests passed
