@@ -1,4 +1,5 @@
 import os
+import ssl
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
@@ -15,7 +16,16 @@ DATABASE_URL = URL.create(
     database=os.getenv("DB_NAME")
 )
 
-engine = create_engine(DATABASE_URL)
+connect_args = {}
+
+if os.getenv("DB_SSL", "false").lower() == "true":
+    connect_args["ssl_context"] = ssl.create_default_context()
+
+engine = create_engine(
+    DATABASE_URL,
+    connect_args=connect_args,
+    pool_pre_ping=True
+)
 
 SessionLocal = sessionmaker(
     autocommit=False,

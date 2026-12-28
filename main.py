@@ -156,3 +156,8 @@ app.mount(
     StaticFiles(directory=str(frontend_path), html=True),
     name="dashboard"
 )
+import os
+from demo_limits import DemoLimitsMiddleware
+
+if os.getenv("PUBLIC_DEMO", "false").lower() == "true":
+    app.add_middleware(DemoLimitsMiddleware)

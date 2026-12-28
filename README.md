@@ -148,8 +148,8 @@ built with FastAPI, PostgreSQL, HTML, CSS and JavaScript.
 
 http://127.0.0.1:8000/dashboard/
 
-### Automated Testing
+### Public Demo
 
-- 9 backend API tests
-- 3 dashboard smoke tests
-- All 12 tests passed
+Use fictional device IDs and sample bookmarks only.
+Public demo mode includes request size limits and
+rate limiting.
