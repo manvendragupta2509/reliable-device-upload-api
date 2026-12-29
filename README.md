@@ -153,3 +153,11 @@ http://127.0.0.1:8000/dashboard/
 Use fictional device IDs and sample bookmarks only.
 Public demo mode includes request size limits and
 rate limiting.
+## Live Demo
+
+- [DeviceSync Interactive Dashboard](https://reliable-device-upload-api.onrender.com/dashboard/)
+- [Interactive API Documentation](https://reliable-device-upload-api.onrender.com/docs)
+
+The application is deployed on Render with Neon PostgreSQL.
+
+**Note:** The free hosting instance may take 50–60 seconds or longer to wake up after inactivity. Temporary availability errors may occur. Use fictional data only.
